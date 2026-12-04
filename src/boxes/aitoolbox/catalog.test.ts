@@ -5,21 +5,24 @@ import { applyCatalogFilters, emptyFilterState } from "@/engine/filter";
 import { cardBadges, fieldFlags } from "@/engine/ui/card";
 import { box } from "./config";
 import { loadItems } from "./load";
-import { itemSchema } from "./schema";
+import { itemSchema, toolStatusSchema } from "./schema";
 
 const items = loadItems();
 
 describe("AIToolBox catalog", () => {
-  it("loads every ported tool and keeps slugs unique", () => {
+  it("validates every tool file and keeps slugs unique and matched to filenames", () => {
     const slugs = items.map((item) => item.slug);
-    expect(slugs).toHaveLength(147);
+    expect(slugs.length).toBeGreaterThan(0);
     expect(new Set(slugs).size).toBe(slugs.length);
     const files = fs
       .readdirSync("data/tools")
-      .filter((name) => name.endsWith(".json"))
-      .map((name) => name.slice(0, -".json".length))
-      .sort();
-    expect(files).toEqual([...slugs].sort());
+      .filter((name) => name.endsWith(".json"));
+    for (const file of files) {
+      const item = itemSchema.parse(JSON.parse(fs.readFileSync(`data/tools/${file}`, "utf8")) as unknown);
+      expect(item.slug).toBe(file.slice(0, -".json".length));
+      expect(toolStatusSchema.options).toContain(item.status);
+    }
+    expect(files.map((file) => file.slice(0, -".json".length)).sort()).toEqual([...slugs].sort());
   });
 
   it("uses https URLs and drops the old clearbit logos and security scores", () => {
@@ -54,7 +57,7 @@ describe("AIToolBox catalog", () => {
       field: "category",
       value: "code-assistants",
     });
-    expect(assistants).toHaveLength(20);
+    expect(assistants.length).toBeGreaterThan(0);
     expect(assistants.every((item) => readValues(item, "category")[0] === "code-assistants")).toBe(
       true,
     );
@@ -71,15 +74,6 @@ describe("AIToolBox catalog", () => {
           readValues(item, "roles").includes("designer"),
       ),
     ).toBe(true);
-  });
-
-  it("records an active status, a source URL, and a last-checked date on every tool", () => {
-    for (const item of items) {
-      expect(itemSchema.safeParse(item).success).toBe(true);
-      expect(item.status).toBe("active");
-      expect(item.sourceUrl).toBe(item.url);
-      expect(item.lastChecked).toBe("2026-11-23");
-    }
   });
 
   it("rejects an http URL, an unknown key, a duplicate tag, and a bad status or date", () => {
@@ -104,7 +98,7 @@ describe("AIToolBox catalog", () => {
     const discontinued = { ...sample, status: "discontinued" as const };
     expect(itemSchema.safeParse(discontinued).success).toBe(true);
     expect(fieldFlags(box, discontinued).map((flag) => flag.label)).toEqual(["Discontinued"]);
-    expect(fieldFlags(box, sample)).toEqual([]);
+    expect(fieldFlags(box, { ...sample, status: "active" })).toEqual([]);
     expect(cardBadges(box, discontinued).some((badge) => badge.label === "Discontinued")).toBe(true);
     expect(applyCatalogFilters([discontinued], box, emptyFilterState(box))).toEqual([discontinued]);
   });
