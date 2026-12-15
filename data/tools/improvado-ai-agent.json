@@ -1,0 +1,18 @@
+{
+  "slug": "improvado-ai-agent",
+  "name": "Improvado AI Agent",
+  "tagline": "Ask questions about connected marketing data and build dashboards",
+  "description": "Improvado AI Agent lets marketing teams compare campaign spend, conversions, and acquisition costs across the advertising, analytics, and CRM data connected to their Improvado workspace. Teams can ask follow-up questions and create a dashboard from the analysis.",
+  "url": "https://improvado.io/products/ai-agent",
+  "status": "active",
+  "sourceUrl": "https://improvado.io/docs-section-topic/new-ai-agent",
+  "lastChecked": "2026-12-15",
+  "category": "data-analytics",
+  "roles": ["analyst", "marketer"],
+  "pricingModel": "freemium",
+  "pricingDetails": "Improvado's FAQ describes limited AI Agent access at $0 per month. Paid platform plans and usage limits are listed on its pricing page.",
+  "platforms": ["web"],
+  "tags": ["marketing-analytics", "data-analysis", "dashboards"],
+  "launchedYear": 2025,
+  "accentColor": "#4F46E5"
+}
