@@ -1,0 +1,18 @@
+{
+  "slug": "improvado-ai-agent",
+  "name": "Improvado AI Agent",
+  "tagline": "Ask your marketing data in plain English",
+  "description": "Solve every analytics challenge with an AI Agent trained to understand your business and deliver tailored insights. Turn data into charts and dashboards in under three minutes.",
+  "url": "https://improvado.io/products/ai-agent",
+  "status": "active",
+  "sourceUrl": "https://improvado.io/docs-section-topic/new-ai-agent",
+  "lastChecked": "2026-12-19",
+  "category": "data-analytics",
+  "roles": ["analyst", "marketer"],
+  "pricingModel": "freemium",
+  "pricingDetails": "Free Limited is $0 per month and gives you limited access to the AI Agent and MCP, live API requests across all sources, fifty MCP actions a week and one workspace. The other published price is MCP Only at $100 per month. Each plan has a starting price: Starter from $20,000 a year, Growth from $41,700 a year, and Enterprise by quote.",
+  "platforms": ["web"],
+  "tags": ["marketing-analytics", "data-analysis", "dashboards"],
+  "launchedYear": 2025,
+  "accentColor": "#4F46E5"
+}
