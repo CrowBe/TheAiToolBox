@@ -1,0 +1,34 @@
+{
+  "slug": "freebuff",
+  "name": "Freebuff",
+  "tagline": "One free AI for everything",
+  "description": "Unlimited AI for all your life. Automate your life, ship code, ask questions. Includes Buffy assistant, Code coding agent on every device, Chat for answers, docs, sheets and slides, and Website Builder.",
+  "url": "https://freebuff.com",
+  "status": "active",
+  "sourceUrl": "https://freebuff.com/free",
+  "lastChecked": "2026-12-18",
+  "category": "chat-assistants",
+  "roles": [
+    "developer",
+    "writer",
+    "entrepreneur",
+    "student"
+  ],
+  "pricingModel": "free",
+  "pricingDetails": "Free, ad-supported. \"Yes. Ads pay for it, so you don't. Use it as much as you like.\"",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile",
+    "cli"
+  ],
+  "tags": [
+    "free",
+    "ad-supported",
+    "coding-agent",
+    "chat-assistant",
+    "multi-platform"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#10B981"
+}

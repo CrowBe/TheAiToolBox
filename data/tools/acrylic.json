@@ -1,0 +1,32 @@
+{
+  "slug": "acrylic",
+  "name": "Acrylic",
+  "tagline": "The 0% markup AI content studio",
+  "description": "Make videos, images and audio in one studio. Plan a sequence with your agent, edit shots on the canvas and cut them together on the timeline.",
+  "url": "https://acrylic.so",
+  "status": "active",
+  "sourceUrl": "https://acrylic.so/pricing",
+  "lastChecked": "2026-12-18",
+  "category": "video-generation",
+  "roles": [
+    "video-creator",
+    "designer",
+    "marketer"
+  ],
+  "pricingModel": "paid",
+  "pricingDetails": "On Demand: $0/month with credit packs starting at $10 (credits valid for 1 year). Personal: $24.99/month (3,000 credits). Creator: $49.99/month (7,000 credits, 2 team seats). Max (Zero Markup): $99.99/month (15,000 credits and up, 3 team seats). Yearly billing is 30% off.",
+  "platforms": [
+    "web",
+    "desktop",
+    "api"
+  ],
+  "tags": [
+    "video-generation",
+    "image-generation",
+    "audio",
+    "content-studio",
+    "mcp"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#7C3AED"
+}

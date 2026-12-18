@@ -1,0 +1,32 @@
+{
+  "slug": "steerable",
+  "name": "Steerable",
+  "tagline": "Your computer. Wherever you are.",
+  "description": "Use your Desktop from anywhere. Put AI to work in your apps and stay in control.",
+  "url": "https://steerable.io",
+  "status": "active",
+  "sourceUrl": "https://steerable.io/pricing",
+  "lastChecked": "2026-12-18",
+  "category": "automation",
+  "roles": [
+    "developer",
+    "entrepreneur",
+    "product-manager"
+  ],
+  "pricingModel": "freemium",
+  "pricingDetails": "Free: $0 forever (1 computer, same network only, Copilot during 7-day trial only). Pro (Launch offer): $10/month billed yearly at $120 (2 computers, access from anywhere, Copilot AI agent). Enterprise: Custom.",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "tags": [
+    "remote-access",
+    "desktop-agent",
+    "copilot",
+    "mac",
+    "mobile"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#2563EB"
+}
