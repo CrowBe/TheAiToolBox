@@ -1,0 +1,18 @@
+{
+  "slug": "health-vietnam",
+  "name": "Health Vietnam",
+  "tagline": "Clinical calculators, health quizzes, and Remote MCP for AI agents",
+  "description": "Free browser-private clinical reference with 60 calculators (60/60 via MCP), 52 health quizzes across 28 specialties, 134,700+ Vietnam medical & BHYT facilities, a zero-auth Remote MCP server (12 read-only tools), and 5 installable AI agent skills across a 15-language directory.",
+  "url": "https://healthvietnam.com",
+  "status": "active",
+  "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com",
+  "lastChecked": "2026-12-23",
+  "category": "research",
+  "roles": ["researcher", "educator", "student", "developer"],
+  "pricingModel": "free",
+  "pricingDetails": "Free public educational reference (CC-BY-4.0) with no login required, zero-auth Remote MCP at https://healthvietnam.com/mcp, and installable SKILL.md agent workflows.",
+  "platforms": ["web", "api"],
+  "tags": ["mcp-server", "agent-skills", "clinical-calculators", "health-reference"],
+  "launchedYear": 2026,
+  "accentColor": "#0F766E"
+}
