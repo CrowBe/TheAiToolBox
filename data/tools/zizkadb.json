@@ -1,0 +1,32 @@
+{
+  "slug": "zizkadb",
+  "name": "ZizkaDB",
+  "tagline": "Compliance that runs inside your AI agents",
+  "description": "A tamper-evident database for every decision your AI agents make, with its cause, human oversight and incident controls built in.",
+  "url": "https://db.zizka.ai",
+  "status": "active",
+  "sourceUrl": "https://db.zizka.ai/#pricing",
+  "lastChecked": "2026-12-25",
+  "category": "security-compliance",
+  "roles": [
+    "developer",
+    "security-engineer",
+    "legal-professional"
+  ],
+  "pricingModel": "open_source",
+  "pricingDetails": "Open source (AGPL-3.0). Self-Hosted: Free forever (1 API key, Docker Compose, community support). Pro: €29/month (500,000 events/month, 3 agents). Team: €69/month (1,500,000 events/month, 10 agents). Enterprise: Annual License (single-tenant VPC, 50+ agents).",
+  "platforms": [
+    "self-hosted",
+    "web",
+    "api"
+  ],
+  "tags": [
+    "compliance",
+    "audit-trail",
+    "open-source",
+    "ai-agents",
+    "mcp"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#0EA5E9"
+}

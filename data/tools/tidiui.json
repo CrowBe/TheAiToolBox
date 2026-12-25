@@ -1,0 +1,30 @@
+{
+  "slug": "tidiui",
+  "name": "Tidiui",
+  "tagline": "Find an icon. Draw one with AI.",
+  "description": "8,136 editable SVGs for Figma and React. Start with 100 free icons, or use your own AI model to draw a custom SVG with Pro.",
+  "url": "https://tidiui.com",
+  "status": "active",
+  "sourceUrl": "https://tidiui.com/pricing",
+  "lastChecked": "2026-12-25",
+  "category": "design-ux",
+  "roles": [
+    "designer",
+    "developer"
+  ],
+  "pricingModel": "freemium",
+  "pricingDetails": "Free: $0 (100 icon families). Subscription: $5/mo or $39/yr. One-time lifetime purchases: Solo $99, Team $199, Organization $499.",
+  "platforms": [
+    "web",
+    "api"
+  ],
+  "tags": [
+    "svg",
+    "icons",
+    "figma",
+    "react",
+    "mcp"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#18181B"
+}
