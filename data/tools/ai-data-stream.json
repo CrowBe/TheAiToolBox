@@ -1,0 +1,31 @@
+{
+  "slug": "ai-data-stream",
+  "name": "AI Data Stream",
+  "tagline": "Connect your analytics to AI. Bring your own keys, unlimited insights.",
+  "description": "Connect your analytics to AI with your own API keys at zero markup, plus MCP support, scheduled reports, and HubSpot and Pipedrive integrations on Pro and Business plans.",
+  "url": "https://aidata.stream",
+  "status": "active",
+  "sourceUrl": "https://aidata.stream/pricing/",
+  "lastChecked": "2026-12-25",
+  "category": "data-analytics",
+  "roles": [
+    "analyst",
+    "marketer",
+    "data-scientist"
+  ],
+  "pricingModel": "freemium",
+  "pricingDetails": "Free: 2 properties, 1 team member. Pro: $24/month (unlimited properties, 5 team members, HubSpot and Pipedrive integrations, scheduled reports). Business: $59/month (20 team members, unlimited annotation context, priority support). Extra seats: $5/user/month. Annual billing saves 17%; new accounts start with 30 days of Business free.",
+  "platforms": [
+    "web",
+    "api"
+  ],
+  "tags": [
+    "analytics",
+    "mcp",
+    "byok",
+    "hubspot",
+    "pipedrive"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#10B981"
+}

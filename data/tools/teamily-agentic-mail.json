@@ -1,0 +1,31 @@
+{
+  "slug": "teamily-agentic-mail",
+  "name": "Agentic Mail (Teamily)",
+  "tagline": "Agentic Mail turns emails into actions and workflows for human-agent teams and businesses",
+  "description": "A reimagined email experience built directly into an instant messenger, bringing people, AI agents, and business systems together to communicate, collaborate, coordinate, and get work done. Every agent can have its own @teamily.email address.",
+  "url": "https://teamily.ai/products/agentic-mail",
+  "status": "active",
+  "sourceUrl": "https://teamily.ai/pricing",
+  "lastChecked": "2026-12-25",
+  "category": "productivity",
+  "roles": [
+    "entrepreneur",
+    "operations-manager",
+    "product-manager"
+  ],
+  "pricingModel": "freemium",
+  "pricingDetails": "Prices in CAD, excluding applicable taxes. Free: CA$0 (Gmail only). Plus: CA$27.99/month (Gmail + 2 agent mailboxes). Premium: CA$139.99/month (Gmail + 5 agent mailboxes). Pro: CA$278.99/month (Gmail + 10 agent mailboxes). Holiday Sale offers 60% off the first month on personal plans.",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "tags": [
+    "email",
+    "ai-agents",
+    "messaging",
+    "gmail",
+    "workflows"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#2563EB"
+}

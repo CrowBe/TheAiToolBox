@@ -1,0 +1,31 @@
+{
+  "slug": "nvidia-noca",
+  "name": "NVIDIA Open Computer Agent (NOCA)",
+  "tagline": "Run AI agents across multiple desktops from one terminal.",
+  "description": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.",
+  "url": "https://github.com/NVIDIA/NOCA",
+  "status": "active",
+  "sourceUrl": "https://github.com/NVIDIA/NOCA",
+  "lastChecked": "2026-12-25",
+  "category": "automation",
+  "roles": [
+    "researcher",
+    "developer"
+  ],
+  "pricingModel": "open_source",
+  "pricingDetails": "Open source under the Apache License 2.0.",
+  "platforms": [
+    "cli",
+    "self-hosted",
+    "desktop"
+  ],
+  "tags": [
+    "computer-use",
+    "open-source",
+    "sandbox",
+    "desktop-automation",
+    "nvidia"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#76B900"
+}

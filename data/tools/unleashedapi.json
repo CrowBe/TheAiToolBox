@@ -1,0 +1,29 @@
+{
+  "slug": "unleashedapi",
+  "name": "UnleashedAPI",
+  "tagline": "Abliterated models are built for fewer unnecessary refusals.",
+  "description": "OpenAI-compatible API (base URL https://api.unleashedapi.com/v1) featuring uncensored models including Kimi K3.1 Pro Uncensored, compatible with Claude Code, OpenCode, Codex CLI and Cline.",
+  "url": "https://unleashedapi.com",
+  "status": "active",
+  "sourceUrl": "https://unleashedapi.com/model-kimi-k3.1-pro-abliterated.html",
+  "lastChecked": "2026-12-25",
+  "category": "developer-platforms",
+  "roles": [
+    "developer",
+    "researcher"
+  ],
+  "pricingModel": "paid",
+  "pricingDetails": "There is no free plan. Pro: $19/month. Max: $39/month. Unleashed: $100/month. Shark: $500/30 days. Kimi K3.1 Pro Uncensored token rates: $3.50 per 1M input tokens ($0.35 cached input), $7.00 per 1M output tokens.",
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm-api",
+    "openai-compatible",
+    "uncensored",
+    "kimi",
+    "inference"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#EF4444"
+}
