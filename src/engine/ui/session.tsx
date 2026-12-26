@@ -16,6 +16,7 @@ import { registerSavedTools, savedCatalogTools } from "@/engine/agent";
 import type { SavedChange } from "@/engine/saved";
 import { beginSave, initialSaveView, receiveSaveReply, type SaveViewState } from "@/engine/save-view";
 import type { BoxConfig } from "@/engine/types";
+import { useCatalogItems } from "./catalog-context";
 import { CloseIcon } from "./icons";
 import { browserSavedStore, setSavedBridge } from "./saved-bridge";
 
@@ -53,19 +54,20 @@ function isSlugList(value: unknown): value is string[] {
 
 export function SavedSession({
   box,
-  items,
+  items: itemsProp,
   auth,
   signInPath,
   onSignOut,
   children,
 }: {
   box: BoxConfig;
-  items: readonly object[];
+  items?: readonly object[];
   auth: SessionAuth;
   signInPath: string;
   onSignOut?: () => void;
   children: ReactNode;
 }) {
+  const items = useCatalogItems(itemsProp);
   const pathname = usePathname();
   const [slugs, setSlugs] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
@@ -191,38 +193,56 @@ export function SavedSession({
     <SavedContext.Provider value={value}>
       {children}
       {notice ? (
-        <p
-          role="alert"
-          className="fixed bottom-4 left-1/2 z-40 w-[min(32rem,calc(100%-2rem))] -translate-x-1/2 rounded-xl border border-line bg-elev px-4 py-3 text-sm shadow-lg"
+        <div
+          role="region"
+          aria-label="Notifications"
+          className="fixed bottom-4 left-1/2 z-40 w-[min(32rem,calc(100%-2rem))] -translate-x-1/2"
         >
-          {notice}
-        </p>
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-control-border bg-elev px-4 py-3 text-sm text-ink shadow-lg">
+            <p role="alert" className="min-w-0 flex-1 leading-snug">
+              {notice}
+            </p>
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              className="inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-md border border-line text-muted transition-colors duration-150 hover:border-accent hover:text-ink"
+              onClick={() => setNotice(null)}
+            >
+              <CloseIcon />
+            </button>
+          </div>
+        </div>
       ) : null}
       <Dialog open={promptOpen} onOpenChange={setPromptOpen}>
         <DialogBackdrop />
         <DialogContent>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <DialogTitle className="font-serif text-2xl">Sign in to save</DialogTitle>
+              <DialogTitle className="font-display text-2xl font-semibold">Sign in to save</DialogTitle>
               <DialogDescription className="mt-2 text-sm leading-relaxed text-muted">
                 Save {box.item.noun.other} to {box.library.label}. We&apos;ll email you a one-time code. No
                 password.
               </DialogDescription>
             </div>
-            <DialogClose aria-label="Close" className="rounded-full border border-line p-1">
+            <DialogClose
+              aria-label="Close"
+              className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-md border border-control-border bg-elev text-ink transition-colors duration-150 hover:border-accent hover:bg-chip"
+            >
               <CloseIcon />
             </DialogClose>
           </div>
           {auth === "signed-out" ? (
             <Link
               href={signInHref}
-              className="mt-4 inline-flex w-fit rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink no-underline"
+              className="mt-4 inline-flex min-h-10 w-fit items-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-ink no-underline transition-opacity duration-150 hover:opacity-90"
               onClick={() => setPromptOpen(false)}
             >
               Email me a code
             </Link>
           ) : (
-            <p className="mt-4 text-sm text-muted">Saving stays off until Clerk keys are set.</p>
+            <p className="mt-4 text-sm text-muted">
+              Account saving is currently unavailable on this deployment.
+            </p>
           )}
         </DialogContent>
       </Dialog>
@@ -235,11 +255,18 @@ export function AccountSlot() {
   if (session.auth === "signed-in") {
     return (
       <>
-        <Link href={session.libraryPath} className="no-underline hover:text-accent">
+        <Link
+          href={session.libraryPath}
+          className="inline-flex min-h-9 items-center px-1.5 font-medium text-ink no-underline transition-colors duration-150 hover:text-accent"
+        >
           {session.libraryLabel}
         </Link>
         {session.signOut ? (
-          <button type="button" className="hover:text-accent" onClick={session.signOut}>
+          <button
+            type="button"
+            className="inline-flex min-h-9 items-center px-1.5 font-medium text-ink transition-colors duration-150 hover:text-accent"
+            onClick={session.signOut}
+          >
             Sign out
           </button>
         ) : null}
@@ -248,7 +275,10 @@ export function AccountSlot() {
   }
   if (session.auth === "signed-out") {
     return (
-      <Link href={session.signInHref} className="no-underline hover:text-accent">
+      <Link
+        href={session.signInHref}
+        className="inline-flex min-h-9 items-center px-1.5 font-medium text-ink no-underline transition-colors duration-150 hover:text-accent"
+      >
         Sign in
       </Link>
     );
@@ -273,8 +303,10 @@ export function SaveToggle({ slug, title }: { slug: string; title: string }) {
   return (
     <button
       type="button"
-      className={`shrink-0 rounded-full border px-3 py-1 text-sm ${
-        saved ? "border-transparent bg-accent font-medium text-accent-ink" : "border-line bg-elev"
+      className={`inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-md border px-3 text-sm font-medium transition-colors duration-150 ${
+        saved
+          ? "border-transparent bg-accent text-accent-ink hover:opacity-90"
+          : "border-control-border bg-elev text-ink hover:border-accent"
       }`}
       aria-pressed={signedIn ? saved : undefined}
       aria-label={label}

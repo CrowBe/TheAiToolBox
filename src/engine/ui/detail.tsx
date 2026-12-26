@@ -7,6 +7,15 @@ import { fieldFlags } from "./card";
 import { ItemMark } from "./mark";
 import { SaveToggle } from "./session";
 
+function readMarkIcon(mark: {
+  name: string;
+  url: string;
+  color?: string;
+  icon?: string;
+}): string | undefined {
+  return mark.icon;
+}
+
 export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
   const title = readValues(item, box.detail.titleField)[0] ?? "Untitled";
   const subtitle = readValues(item, box.detail.subtitleField)[0] ?? "";
@@ -22,10 +31,13 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
 
   return (
     <article className="max-w-3xl">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <ol className="flex flex-wrap items-center gap-2">
+      <nav aria-label="Breadcrumb" className="breadcrumbs text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/" className="hover:text-accent">
+            <Link
+              href="/"
+              className="inline-flex min-h-7 items-center underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+            >
               All {box.item.noun.other}
             </Link>
           </li>
@@ -34,27 +46,38 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
             if (values.length !== 1) return [];
             const value = values[0] ?? "";
             return [
-              <li key={`${collection.path}-sep`} aria-hidden="true">
-                /
-              </li>,
               <li key={collection.path}>
-                <Link href={`${collection.path}/${encodeURIComponent(value)}`} className="hover:text-accent">
+                <Link
+                  href={`${collection.path}/${encodeURIComponent(value)}`}
+                  className="inline-flex min-h-7 items-center underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+                >
                   {vocabularyLabel(box, collection.vocabulary, value)}
                 </Link>
               </li>,
             ];
           })}
+          <li aria-current="page" className="font-medium text-ink">
+            {title}
+          </li>
         </ol>
       </nav>
       <header className="mt-4 flex items-start gap-4">
-        <ItemMark name={mark.name || title} url={mark.url} color={mark.color} size="lg" />
+        <ItemMark
+          name={mark.name || title}
+          url={mark.url}
+          color={mark.color}
+          icon={readMarkIcon(mark)}
+          size="lg"
+        />
         <div className="min-w-0">
-          <h1 className="font-serif text-4xl tracking-tight">{title}</h1>
-          {subtitle ? <p className="mt-2 text-lg text-muted">{subtitle}</p> : null}
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">{title}</h1>
+          {subtitle ? (
+            <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-muted">{subtitle}</p>
+          ) : null}
           {flags.length > 0 ? (
-            <p className="mt-3 flex flex-wrap gap-1.5">
+            <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               {flags.map((flag) => (
-                <span key={flag.key} className="rounded-full bg-chip px-2 py-0.5 text-xs">
+                <span key={flag.key} className="text-sm font-medium text-danger">
                   {flag.label}
                 </span>
               ))}
@@ -69,7 +92,7 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink no-underline"
+              className="inline-flex min-h-9 items-center rounded-md bg-accent px-4 py-1.5 text-sm font-medium text-accent-ink no-underline transition-opacity duration-150 hover:opacity-90"
             >
               {box.detail.linkLabel}
               <span className="sr-only"> (opens in a new tab)</span>
@@ -79,7 +102,7 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
           {link ? <span className="text-sm text-muted">{siteHostname(link)}</span> : null}
         </p>
       ) : null}
-      <div className="mt-8 space-y-4 text-base leading-relaxed">
+      <div className="mt-8 max-w-[65ch] space-y-4 text-base leading-relaxed text-ink">
         {paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 48)}>{paragraph}</p>
         ))}
@@ -87,8 +110,10 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
       <dl className="mt-10 space-y-4 border-t border-line pt-6">
         {box.detail.meta.map((meta) => (
           <div key={meta.field} className="grid gap-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-sm font-semibold">{meta.label}</dt>
-            <dd className="text-sm leading-relaxed">{readValues(item, meta.field)[0] ?? "—"}</dd>
+            <dt className="text-sm font-semibold text-ink">{meta.label}</dt>
+            <dd className="text-sm leading-relaxed tabular-nums text-muted">
+              {readValues(item, meta.field)[0] ?? "Not listed"}
+            </dd>
           </div>
         ))}
         {box.labels.map((label) => {
@@ -96,13 +121,13 @@ export function DetailView({ box, item }: { box: BoxConfig; item: object }) {
           if (values.length === 0) return null;
           return (
             <div key={label.field} className="grid gap-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
-              <dt className="text-sm font-semibold">{label.label}</dt>
+              <dt className="text-sm font-semibold text-ink">{label.label}</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {values.map((value) => (
                   <Link
                     key={value}
                     href={labelHref(box, label.field, value)}
-                    className="rounded-full bg-chip px-2.5 py-1 text-sm no-underline hover:bg-accent hover:text-accent-ink"
+                    className="inline-flex min-h-8 items-center rounded-md border border-control-border/60 bg-chip px-3 text-sm font-medium text-ink no-underline transition-colors duration-150 hover:border-accent hover:bg-accent hover:text-accent-ink"
                   >
                     {vocabularyLabel(box, label.vocabulary, value)}
                   </Link>

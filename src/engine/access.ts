@@ -41,6 +41,7 @@ export function markFrom(config: MarkConfig | undefined, item: object): {
   name: string;
   url: string;
   color?: string;
+  icon?: string;
 } {
   if (!config) return { name: "", url: "" };
   const color = config.colorField ? readValues(item, config.colorField)[0] : undefined;
@@ -48,5 +49,6 @@ export function markFrom(config: MarkConfig | undefined, item: object): {
     name: readValues(item, config.nameField)[0] ?? "",
     url: readValues(item, config.urlField)[0] ?? "",
     color: color && /^#[0-9A-Fa-f]{6}$/.test(color) ? color : undefined,
+    ...(config.iconField !== undefined ? { icon: readValues(item, config.iconField)[0] ?? "" } : {}),
   };
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EmailCodeSignIn } from "./email-code";
 
@@ -97,6 +97,7 @@ afterEach(() => {
   router.push.mockReset();
   router.refresh.mockReset();
   router.replace.mockReset();
+  vi.useRealTimers();
 });
 
 async function submitEmail(address: string) {
@@ -135,5 +136,61 @@ describe("EmailCodeSignIn", () => {
     render(<EmailCodeSignIn />);
     expect(router.replace).toHaveBeenCalledWith("/tools/cursor");
     expect(screen.getByText(/You're signed in/)).toBeTruthy();
+  });
+
+  it("sets accessible autofill attributes and inline validation on the email input", () => {
+    render(<EmailCodeSignIn />);
+    const input = screen.getByLabelText("Email") as HTMLInputElement;
+    expect(input.getAttribute("autocomplete")).toBe("username");
+    expect(input.getAttribute("inputmode")).toBe("email");
+    expect(input.getAttribute("spellcheck")).toBe("false");
+    expect(input.getAttribute("enterkeyhint")).toBe("next");
+    expect(input.getAttribute("aria-invalid")).toBe("false");
+    expect(input.getAttribute("aria-describedby")).toBeNull();
+
+    fireEvent.change(input, { target: { value: "not-an-email" } });
+    fireEvent.blur(input);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    const errorId = input.getAttribute("aria-describedby");
+    expect(errorId).toBe("email-error");
+    expect(document.getElementById(errorId as string)?.textContent).toBe("Enter a valid email address.");
+
+    fireEvent.change(input, { target: { value: "member@example.com" } });
+    expect(input.getAttribute("aria-invalid")).toBe("false");
+    expect(input.getAttribute("aria-describedby")).toBeNull();
+  });
+
+  it("moves focus to the code input after advancing from the email step", async () => {
+    render(<EmailCodeSignIn />);
+    await submitEmail("member@example.com");
+    const codeInput = screen.getByLabelText("Email code") as HTMLInputElement;
+    expect(codeInput.getAttribute("type")).toBe("text");
+    expect(codeInput.getAttribute("enterkeyhint")).toBe("done");
+    expect(codeInput.getAttribute("spellcheck")).toBe("false");
+    expect(document.activeElement).toBe(codeInput);
+  });
+
+  it("announces a resent code as polite status rather than alert", async () => {
+    vi.useFakeTimers();
+    render(<EmailCodeSignIn />);
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "member@example.com" } });
+    await act(async () => {
+      fireEvent.submit(screen.getByRole("button", { name: "Email me a code" }).closest("form") as HTMLFormElement);
+    });
+    expect(screen.getByText(/Enter the code sent to/)).toBeTruthy();
+
+    await act(async () => {
+      vi.advanceTimersByTime(30_000);
+    });
+    const resendButton = screen.getByRole("button", { name: "Send a new code" }) as HTMLButtonElement;
+    expect(resendButton.disabled).toBe(false);
+
+    await act(async () => {
+      fireEvent.click(resendButton);
+    });
+    const status = screen.getByRole("status");
+    expect(status.getAttribute("aria-live")).toBe("polite");
+    expect(status.textContent).toBe("We sent a new code to your email.");
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

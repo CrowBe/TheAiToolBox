@@ -58,7 +58,7 @@
   {
     "slug": "voice-agents",
     "name": "Voice Agents",
-    "description": "Real-time voice AI for telephony, contact centres, and voice-first applications — from SDKs (Vapi, Retell) to deployed contact-centre agents.",
+    "description": "Real-time voice AI for telephony, contact centres, and voice-first applications, from SDKs (Vapi, Retell) to deployed contact-centre agents.",
     "featured": true,
     "sortOrder": 90
   },

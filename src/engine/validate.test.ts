@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { BoxConfig } from "./types";
 import { CatalogValidationError, validateCatalog } from "./validate";
-import { faviconSrc, initials } from "./text";
+import { faviconSrc, initials, inkForHex } from "./text";
 
 const schema = z
   .object({
@@ -94,5 +94,46 @@ describe("marks", () => {
     expect(faviconSrc("https://cursor.com/docs")).toBe("https://cursor.com/favicon.ico");
     expect(faviconSrc("http://cursor.com")).toBeNull();
     expect(faviconSrc("not a url")).toBeNull();
+  });
+
+  it("picks WCAG 2.1 higher-contrast ink for tricky mid-tone colors", () => {
+    const lum = (hex: string) => {
+      const c = (i: number) => {
+        const v = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * c(1) + 0.7152 * c(3) + 0.0722 * c(5);
+    };
+    const ratio = (a: string, b: string) => {
+      const la = lum(a);
+      const lb = lum(b);
+      return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    };
+
+    for (const bg of [
+      "#FF0000",
+      "#10B981",
+      "#00C4CC",
+      "#D97706",
+      "#10A37F",
+      "#6366F1",
+      "#238636",
+      "#000000",
+      "#FFFFFF",
+    ]) {
+      const ink = inkForHex(bg);
+      expect(["#05070a", "#ffffff"]).toContain(ink);
+      const other = ink === "#05070a" ? "#ffffff" : "#05070a";
+      expect(ratio(bg, ink)).toBeGreaterThanOrEqual(ratio(bg, other));
+      expect(ratio(bg, ink)).toBeGreaterThanOrEqual(4.5);
+    }
+
+    expect(inkForHex("#000000")).toBe("#ffffff");
+    expect(inkForHex("#FFFFFF")).toBe("#05070a");
+    expect(inkForHex("#10B981")).toBe("#05070a");
+    expect(inkForHex("#00C4CC")).toBe("#05070a");
+    expect(inkForHex("#D97706")).toBe("#05070a");
+    expect(inkForHex("#10A37F")).toBe("#05070a");
+    expect(inkForHex("#FF0000")).toBe("#05070a");
   });
 });

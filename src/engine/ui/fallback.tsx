@@ -14,8 +14,8 @@ export function CatalogFallback({
 }) {
   const results = applyCatalogFilters(items, box, emptyFilterState(box), locked);
   return (
-    <div>
-      <label className="mb-2 block text-sm font-semibold" htmlFor="catalog-search-fallback">
+    <search aria-label={`Search ${box.item.noun.other}`}>
+      <label className="mb-2 block text-sm font-semibold text-ink" htmlFor="catalog-search-fallback">
         Search
       </label>
       <input
@@ -23,12 +23,14 @@ export function CatalogFallback({
         type="search"
         disabled
         placeholder={box.search.placeholder}
-        className="w-full rounded-xl border border-line bg-elev px-4 py-3 text-base"
+        className="w-full rounded-lg border border-control-border bg-elev px-4 py-3 text-base"
       />
-      <p className="mt-4 text-sm text-muted">{countLabel(results.length, box.item.noun)}</p>
-      <div className="mt-6">
+      <p className="mt-3 text-sm tabular-nums text-muted">
+        {countLabel(results.length, box.item.noun)}
+      </p>
+      <div className="mt-4">
         <ItemGrid box={box} items={results} />
       </div>
-    </div>
+    </search>
   );
 }

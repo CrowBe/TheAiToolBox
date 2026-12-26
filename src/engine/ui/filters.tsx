@@ -35,8 +35,8 @@ export function FilterPanel({
   onChange: (field: string, values: string[]) => void;
 }) {
   return (
-    <div className="space-y-6">
-      <h2 className="text-sm font-semibold">Filters</h2>
+    <div className="space-y-5">
+      <h2 className="text-sm font-semibold text-ink">Filters</h2>
       {box.labels.map((label) =>
         label.field === locked?.field ? null : (
           <LabelCombobox
@@ -85,8 +85,10 @@ function LabelCombobox({
       itemToLabel={labelFor}
       onValueChange={(next) => onChange(label.field, next)}
     >
-      <ComboboxLabel className="mb-2 block text-sm font-semibold">{label.label}</ComboboxLabel>
-      <div className="flex items-start gap-1">
+      <ComboboxLabel className="mb-1.5 block text-sm font-semibold text-ink">
+        {label.label}
+      </ComboboxLabel>
+      <div className="flex items-stretch gap-1.5">
         <ComboboxChips>
           <ComboboxValue>
             {(chipState) =>
@@ -132,7 +134,9 @@ function OptionList({
   return listValues(items).map((item, index) => (
     <ComboboxItem key={item.value} value={item.value} label={item.label} index={index}>
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
-      <span className="text-xs text-muted">{(counts.get(item.value) ?? 0).toLocaleString("en")}</span>
+      <span className="text-sm tabular-nums text-muted">
+        {(counts.get(item.value) ?? 0).toLocaleString("en")}
+      </span>
       <ComboboxItemIndicator>
         <CheckIcon />
       </ComboboxItemIndicator>

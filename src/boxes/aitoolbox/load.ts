@@ -4,9 +4,26 @@ import { CatalogValidationError, validateCatalog } from "@/engine/validate";
 import { box } from "./config";
 import { itemSchema, type ToolRecord } from "./schema";
 
-let cache: ToolRecord[] | null = null;
+export type LoadedToolRecord = ToolRecord & { icon: string };
 
-export function loadItems(): ToolRecord[] {
+let cache: LoadedToolRecord[] | null = null;
+
+function loadIconMap(): Map<string, string> {
+  const directory = path.join(process.cwd(), "public", "icons");
+  const map = new Map<string, string>();
+  if (!fs.existsSync(directory)) return map;
+  for (const name of fs.readdirSync(directory).sort()) {
+    const ext = path.extname(name);
+    if (!ext) continue;
+    const slug = name.slice(0, -ext.length);
+    if (!map.has(slug)) {
+      map.set(slug, `/icons/${name}`);
+    }
+  }
+  return map;
+}
+
+export function loadItems(): LoadedToolRecord[] {
   if (cache) return cache;
   const directory = path.join(process.cwd(), "data", "tools");
   const sources = fs
@@ -21,6 +38,11 @@ export function loadItems(): ToolRecord[] {
     }
   });
   const validated = validateCatalog({ items, schema: itemSchema, config: box, sources });
-  cache = validated;
-  return validated;
+  const icons = loadIconMap();
+  const enriched = validated.map((item) => ({
+    ...item,
+    icon: icons.get(item.slug) ?? "",
+  }));
+  cache = enriched;
+  return enriched;
 }

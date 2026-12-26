@@ -11,6 +11,11 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const savedBox = { id: box.id, noun: box.item.noun };
+const fetchMetadataHeaders = { Vary: "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site" };
+
+function jsonResponse(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: fetchMetadataHeaders });
+}
 
 function knownSlugs(): Set<string> {
   const slugs = new Set<string>();
@@ -22,7 +27,7 @@ function knownSlugs(): Set<string> {
 }
 
 function signIn() {
-  return NextResponse.json({ error: "Sign in to save." }, { status: 401 });
+  return jsonResponse({ error: "Sign in to save." }, 401);
 }
 
 export async function GET() {
@@ -31,17 +36,20 @@ export async function GET() {
     const { userId } = await auth();
     if (!userId) return signIn();
     const user = await (await clerkClient()).users.getUser(userId);
-    return NextResponse.json({ slugs: readSavedSlugs(user.privateMetadata, box.id) });
+    return jsonResponse({ slugs: readSavedSlugs(user.privateMetadata, box.id) });
   } catch {
-    return NextResponse.json({ error: "Could not load saved records." }, { status: 500 });
+    return jsonResponse({ error: "Could not load saved records." }, 500);
   }
 }
 
 export async function POST(request: Request) {
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return jsonResponse({ error: "Cross-site requests are not allowed." }, 403);
+  }
   if (!clerkServerEnabled()) return signIn();
   const body = await request.json().catch(() => null);
   const parsed = readSaveBody(body);
-  if ("error" in parsed) return NextResponse.json(parsed, { status: 400 });
+  if ("error" in parsed) return jsonResponse(parsed, 400);
   try {
     const { userId } = await auth();
     if (!userId) return signIn();
@@ -60,9 +68,9 @@ export async function POST(request: Request) {
       });
       return { slugs: next.slugs, version };
     });
-    if ("error" in result) return NextResponse.json(result, { status: 400 });
-    return NextResponse.json(result);
+    if ("error" in result) return jsonResponse(result, 400);
+    return jsonResponse(result);
   } catch {
-    return NextResponse.json({ error: "Could not save." }, { status: 500 });
+    return jsonResponse({ error: "Could not save." }, 500);
   }
 }

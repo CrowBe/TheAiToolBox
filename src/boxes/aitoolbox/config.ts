@@ -33,6 +33,7 @@ const mark = {
   nameField: "name",
   urlField: "url",
   colorField: "accentColor",
+  iconField: "icon",
 } as const;
 
 const aitoolbox = {

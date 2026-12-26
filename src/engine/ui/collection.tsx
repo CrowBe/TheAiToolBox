@@ -18,8 +18,10 @@ export function CollectionIndex({
   const entries = box.vocabularies[collection.vocabulary] ?? [];
   return (
     <div>
-      <h1 className="font-serif text-4xl tracking-tight">{collection.label}</h1>
-      <p className="mt-3 max-w-2xl text-muted">
+      <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">
+        {collection.label}
+      </h1>
+      <p className="mt-3 max-w-[65ch] text-base tabular-nums text-muted">
         {entries.length.toLocaleString("en")} {collection.label.toLowerCase()} in {box.site.shortName}.
       </p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -29,11 +31,13 @@ export function CollectionIndex({
             <li key={entry.id}>
               <Link
                 href={`${collection.path}/${entry.id}`}
-                className="block h-full rounded-2xl border border-line bg-elev p-4 no-underline hover:border-accent"
+                className="block h-full rounded-xl border border-line bg-elev p-4 no-underline transition-colors duration-150 hover:border-accent"
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-serif text-2xl">{entry.label}</span>
-                  <span className="text-sm text-muted">{countLabel(count, box.item.noun)}</span>
+                  <h2 className="font-display text-lg font-semibold text-ink">{entry.label}</h2>
+                  <span className="shrink-0 text-sm tabular-nums text-muted">
+                    {countLabel(count, box.item.noun)}
+                  </span>
                 </span>
                 {entry.description ? (
                   <span className="mt-2 block text-sm leading-snug text-muted line-clamp-3">
@@ -51,35 +55,49 @@ export function CollectionIndex({
 
 export function CollectionPage({
   box,
-  items,
+  items = [],
   collection,
   entry,
 }: {
   box: BoxConfig;
-  items: readonly object[];
+  items?: readonly object[];
   collection: Collection;
   entry: VocabularyEntry;
 }) {
   return (
     <div className="space-y-8">
       <header className="max-w-3xl">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
-          <ol className="flex flex-wrap items-center gap-2">
+        <nav aria-label="Breadcrumb" className="breadcrumbs text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
-              <Link href="/" className="hover:text-accent">
+              <Link
+                href="/"
+                className="inline-flex min-h-7 items-center underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+              >
                 All {box.item.noun.other}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
             <li>
-              <Link href={collection.path} className="hover:text-accent">
+              <Link
+                href={collection.path}
+                className="inline-flex min-h-7 items-center underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline"
+              >
                 {collection.label}
               </Link>
             </li>
+            <li aria-current="page" className="font-medium text-ink">
+              {entry.label}
+            </li>
           </ol>
         </nav>
-        <h1 className="mt-3 font-serif text-4xl tracking-tight">{entry.label}</h1>
-        {entry.description ? <p className="mt-3 text-lg text-muted">{entry.description}</p> : null}
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink">
+          {entry.label}
+        </h1>
+        {entry.description ? (
+          <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-muted">
+            {entry.description}
+          </p>
+        ) : null}
       </header>
       <Suspense
         fallback={
@@ -92,7 +110,6 @@ export function CollectionPage({
       >
         <CatalogBrowser
           box={box}
-          items={items}
           lockedField={collection.field}
           lockedValue={entry.id}
         />

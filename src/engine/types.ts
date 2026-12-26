@@ -45,6 +45,7 @@ export type MarkConfig = {
   nameField: string;
   urlField: string;
   colorField?: string;
+  iconField?: string;
 };
 
 /** Badge shown when a field equals `value`. Not a filter. */

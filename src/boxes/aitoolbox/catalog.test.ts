@@ -95,8 +95,10 @@ describe("AIToolBox catalog", () => {
     const sample = items[0];
     expect(sample).toBeDefined();
     if (!sample) return;
+    const { icon: _icon, ...raw } = sample;
+    void _icon;
     const discontinued = { ...sample, status: "discontinued" as const };
-    expect(itemSchema.safeParse(discontinued).success).toBe(true);
+    expect(itemSchema.safeParse({ ...raw, status: "discontinued" }).success).toBe(true);
     expect(fieldFlags(box, discontinued).map((flag) => flag.label)).toEqual(["Discontinued"]);
     expect(fieldFlags(box, { ...sample, status: "active" })).toEqual([]);
     expect(cardBadges(box, discontinued).some((badge) => badge.label === "Discontinued")).toBe(true);

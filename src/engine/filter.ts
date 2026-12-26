@@ -86,6 +86,5 @@ export function applyCatalogFilters<T extends object>(
 ): T[] {
   return items
     .filter((item) => matchesFilters(item, config, state, locked))
-    .slice()
-    .sort((a, b) => compareItems(a, b, config.item.sortField));
+    .toSorted((a, b) => compareItems(a, b, config.item.sortField));
 }

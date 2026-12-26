@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type InvalidEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth, useSignIn, useSignUp } from "@clerk/nextjs";
 import {
@@ -24,20 +24,28 @@ export function EmailCodeSignIn() {
   const { isLoaded, isSignedIn } = useAuth();
   const { signIn, fetchStatus: signInStatus } = useSignIn();
   const { signUp, fetchStatus: signUpStatus } = useSignUp();
+  const codeInputRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"email" | "code">("email");
   const [mode, setMode] = useState<FlowMode>("sign-in");
   const [message, setMessage] = useState("");
+  const [messageTone, setMessageTone] = useState<"error" | "status">("error");
   const [pending, setPending] = useState(false);
   const [sentAt, setSentAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const busy = pending || signInStatus === "fetching" || signUpStatus === "fetching";
   const waitSeconds = sentAt === null ? 0 : resendCooldownSeconds(sentAt, now);
+  const emailInvalid = emailError !== "";
 
   useEffect(() => {
     if (isLoaded && isSignedIn) router.replace(nextPath);
   }, [isLoaded, isSignedIn, nextPath, router]);
+
+  useEffect(() => {
+    if (step === "code") codeInputRef.current?.focus();
+  }, [step]);
 
   useEffect(() => {
     if (sentAt === null) return;
@@ -85,6 +93,32 @@ export function EmailCodeSignIn() {
     };
   }
 
+  function showMessage(text: string, tone: "error" | "status" = "error") {
+    setMessageTone(tone);
+    setMessage(text);
+  }
+
+  function handleEmailChange(event: ChangeEvent<HTMLInputElement>) {
+    setEmail(event.target.value);
+    if (emailError && event.target.validity.valid) setEmailError("");
+  }
+
+  function handleEmailBlur(event: FocusEvent<HTMLInputElement>) {
+    const input = event.target;
+    if (!input.value.trim()) {
+      setEmailError("");
+      return;
+    }
+    setEmailError(input.validity.valid ? "" : "Enter a valid email address.");
+  }
+
+  function handleEmailInvalid(event: InvalidEvent<HTMLInputElement>) {
+    event.preventDefault();
+    const input = event.currentTarget;
+    setEmailError(input.value.trim() ? "Enter a valid email address." : "Enter an email address.");
+    input.focus();
+  }
+
   function markSent() {
     const time = Date.now();
     setSentAt(time);
@@ -93,7 +127,7 @@ export function EmailCodeSignIn() {
 
   function go(session: { currentTask?: unknown } | null | undefined, decorateUrl: (url: string) => string) {
     if (session?.currentTask) {
-      setMessage(SESSION_TASK_MESSAGE);
+      showMessage(SESSION_TASK_MESSAGE, "error");
       return;
     }
     const destination = decorateUrl(nextPath);
@@ -114,7 +148,7 @@ export function EmailCodeSignIn() {
         : await signIn.finalize({
             navigate: ({ session, decorateUrl }) => go(session, decorateUrl),
           });
-    if (finalized.error) setMessage(messageForClerkError(finalized.error));
+    if (finalized.error) showMessage(messageForClerkError(finalized.error), "error");
   }
 
   async function apply(result: FlowResult) {
@@ -130,17 +164,18 @@ export function EmailCodeSignIn() {
     if (result.step === "code") {
       setMode(result.mode);
       setStep("code");
-      setMessage(result.message);
+      showMessage(result.message, "error");
       return;
     }
     setStep("email");
-    setMessage(result.message);
+    showMessage(result.message, "error");
   }
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
     setMessage("");
+    setEmailError("");
     try {
       const result = await beginEmailCode(clerk(), email);
       if (result.step === "code") {
@@ -170,8 +205,12 @@ export function EmailCodeSignIn() {
     setMessage("");
     try {
       const sent = await resendEmailCode(clerk(), mode, email);
-      if (sent.ok) markSent();
-      setMessage(sent.message);
+      if (sent.ok) {
+        markSent();
+        showMessage(sent.message || "We sent a new code to your email.", "status");
+      } else {
+        showMessage(sent.message, "error");
+      }
     } finally {
       setPending(false);
     }
@@ -185,6 +224,7 @@ export function EmailCodeSignIn() {
       setPending(false);
     }
     setStep("email");
+    setEmailError("");
     setCode("");
     setMessage("");
     setSentAt(null);
@@ -195,7 +235,7 @@ export function EmailCodeSignIn() {
 
   return (
     <section className="mx-auto max-w-md">
-      <h1 className="font-serif text-4xl tracking-tight">Sign in</h1>
+      <h1 className="font-display text-4xl tracking-tight">Sign in</h1>
       <p className="mt-3 text-muted">We&apos;ll email you a one-time code. No password.</p>
       {step === "email" ? (
         <form className="mt-8 space-y-4" onSubmit={(event) => void send(event)}>
@@ -206,16 +246,28 @@ export function EmailCodeSignIn() {
             id="email"
             name="email"
             type="email"
-            autoComplete="email"
+            inputMode="email"
+            autoComplete="username"
+            spellCheck={false}
+            enterKeyHint="next"
             required
+            aria-invalid={emailInvalid}
+            aria-describedby={emailInvalid ? "email-error" : undefined}
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-xl border border-line bg-elev px-4 py-3 text-base"
+            onChange={handleEmailChange}
+            onBlur={handleEmailBlur}
+            onInvalid={handleEmailInvalid}
+            className="w-full rounded-xl border border-control-border bg-elev px-4 py-3 text-base"
           />
+          {emailInvalid ? (
+            <p id="email-error" className="text-sm text-danger">
+              {emailError}
+            </p>
+          ) : null}
           <button
             type="submit"
             disabled={busy}
-            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink disabled:opacity-60"
+            className="min-h-11 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors duration-150 disabled:opacity-60"
           >
             Email me a code
           </button>
@@ -229,34 +281,38 @@ export function EmailCodeSignIn() {
             Email code
           </label>
           <input
+            ref={codeInputRef}
             id="code"
             name="code"
+            type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
+            spellCheck={false}
+            enterKeyHint="done"
             required
             value={code}
             onChange={(event) => setCode(event.target.value)}
-            className="w-full rounded-xl border border-line bg-elev px-4 py-3 text-base tracking-widest"
+            className="w-full rounded-xl border border-control-border bg-elev px-4 py-3 text-base tracking-widest"
           />
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
               disabled={busy}
-              className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink disabled:opacity-60"
+              className="min-h-11 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors duration-150 disabled:opacity-60"
             >
               Sign in
             </button>
             <button
               type="button"
               disabled={busy || waitSeconds > 0}
-              className="text-sm text-accent underline-offset-2 hover:underline disabled:opacity-60 disabled:no-underline"
+              className="min-h-11 px-2 py-2.5 text-sm text-accent underline-offset-2 transition-colors duration-150 hover:underline disabled:opacity-60 disabled:no-underline"
               onClick={() => void resend()}
             >
               {waitSeconds > 0 ? `Send a new code in ${waitSeconds}s` : "Send a new code"}
             </button>
             <button
               type="button"
-              className="text-sm text-muted underline-offset-2 hover:underline"
+              className="min-h-11 px-2 py-2.5 text-sm text-muted underline-offset-2 transition-colors duration-150 hover:underline"
               onClick={() => void startOver()}
             >
               Use a different email
@@ -265,9 +321,15 @@ export function EmailCodeSignIn() {
         </form>
       )}
       {message ? (
-        <p role="alert" className="mt-4 text-sm">
-          {message}
-        </p>
+        messageTone === "status" ? (
+          <p role="status" aria-live="polite" className="mt-4 text-sm text-muted">
+            {message}
+          </p>
+        ) : (
+          <p role="alert" className="mt-4 text-sm text-danger">
+            {message}
+          </p>
+        )
       ) : null}
       <div id="clerk-captcha" />
     </section>

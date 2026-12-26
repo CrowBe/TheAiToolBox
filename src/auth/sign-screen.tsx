@@ -13,9 +13,9 @@ export function SignScreen() {
 function SignInUnavailable() {
   return (
     <section className="mx-auto max-w-md">
-      <h1 className="font-serif text-4xl tracking-tight">Sign in</h1>
+      <h1 className="font-display text-4xl tracking-tight">Sign in</h1>
       <p className="mt-3 text-muted">
-        We&apos;ll email you a one-time code. No password. Saving stays off until Clerk keys are set.
+        We&apos;ll email you a one-time code. No password. Account saving is currently unavailable on this deployment.
       </p>
     </section>
   );

@@ -15,10 +15,12 @@ import {
 } from "@ui-sdk/react/dialog";
 import { applyCatalogFilters, emptyFilterState } from "@/engine/filter";
 import type { BoxConfig } from "@/engine/types";
+import { useCatalogItems } from "./catalog-context";
 import { CloseIcon } from "./icons";
 import { CommandResults, toCatalogCommand } from "./results";
 
-export function CatalogPalette({ box, items }: { box: BoxConfig; items: readonly object[] }) {
+export function CatalogPalette({ box, items: itemsProp }: { box: BoxConfig; items?: readonly object[] }) {
+  const items = useCatalogItems(itemsProp);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -36,20 +38,28 @@ export function CatalogPalette({ box, items }: { box: BoxConfig; items: readonly
         if (!next) setQuery("");
       }}
     >
-      <DialogTrigger shortcut="mod+k" className="inline-flex items-center gap-2 rounded-full border border-line bg-elev px-3 py-1.5 text-sm">
+      <DialogTrigger
+        shortcut="mod+k"
+        className="inline-flex min-h-9 items-center gap-2 rounded-md border border-control-border bg-elev px-3 py-1.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent"
+      >
         Search
-        <DialogShortcut />
+        <DialogShortcut className="hidden text-sm text-muted sm:inline" />
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <DialogTitle className="font-serif text-xl">Search {box.item.noun.other}</DialogTitle>
+            <DialogTitle className="font-display text-xl font-semibold">
+              Search {box.item.noun.other}
+            </DialogTitle>
             <DialogDescription className="mt-1 text-sm text-muted">
               Jump to a {box.item.noun.one}. Filters on the page stay as they are.
             </DialogDescription>
           </div>
-          <DialogClose aria-label="Close search" className="rounded-full border border-line p-1">
+          <DialogClose
+            aria-label="Close search"
+            className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-md border border-control-border bg-elev text-ink transition-colors duration-150 hover:border-accent hover:bg-chip"
+          >
             <CloseIcon />
           </DialogClose>
         </div>
@@ -79,7 +89,7 @@ export function CatalogPalette({ box, items }: { box: BoxConfig; items: readonly
           {commands.length === 0 ? (
             <CommandEmpty className="px-1 py-6 text-sm">No {box.item.noun.other} match.</CommandEmpty>
           ) : (
-            <div className="mt-3">
+            <div className="mt-3 overflow-hidden rounded-lg border border-line bg-elev">
               <CommandResults commands={commands} maxHeight="20rem" scrollToRef={scrollToRef} />
             </div>
           )}

@@ -12,7 +12,7 @@ export function ClerkSession({
   children,
 }: {
   box: BoxConfig;
-  items: readonly object[];
+  items?: readonly object[];
   signInPath: string;
   children: ReactNode;
 }) {

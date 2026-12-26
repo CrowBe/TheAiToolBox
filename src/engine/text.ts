@@ -38,15 +38,31 @@ export function siteHostname(website: string): string {
   }
 }
 
+function relativeLuminance(hex: string): number {
+  const r = Number.parseInt(hex.slice(1, 3), 16) / 255;
+  const g = Number.parseInt(hex.slice(3, 5), 16) / 255;
+  const b = Number.parseInt(hex.slice(5, 7), 16) / 255;
+  const linear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+
+function contrastRatio(lumA: number, lumB: number): number {
+  const light = Math.max(lumA, lumB);
+  const dark = Math.min(lumA, lumB);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+const DARK_INK = "#05070a";
+const LIGHT_INK = "#ffffff";
+const DARK_INK_LUM = relativeLuminance(DARK_INK);
+const LIGHT_INK_LUM = relativeLuminance(LIGHT_INK);
+
 export function inkForHex(hex: string): string {
-  const match = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!match) return "#1b1914";
-  const raw = match[1] ?? "";
-  const r = Number.parseInt(raw.slice(0, 2), 16);
-  const g = Number.parseInt(raw.slice(2, 4), 16);
-  const b = Number.parseInt(raw.slice(4, 6), 16);
-  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return luminance > 0.64 ? "#1b1914" : "#f6f3ec";
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return DARK_INK;
+  const lum = relativeLuminance(hex);
+  return contrastRatio(lum, DARK_INK_LUM) >= contrastRatio(lum, LIGHT_INK_LUM)
+    ? DARK_INK
+    : LIGHT_INK;
 }
 
 export function countLabel(count: number, noun: { one: string; other: string }): string {

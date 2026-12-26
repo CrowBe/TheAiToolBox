@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { box } from "@/boxes/aitoolbox/config";
-import { loadItems } from "@/boxes/aitoolbox/load";
 import { LibraryView } from "@/engine/ui/library";
 
 export const dynamic = "force-static";
@@ -11,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function LibraryPage() {
-  return <LibraryView box={box} items={loadItems()} />;
+  return <LibraryView box={box} />;
 }
