@@ -1,0 +1,31 @@
+{
+  "slug": "picgrep",
+  "name": "picgrep",
+  "tagline": "ripgrep for local images — built for terminals, CI, and AI coding agents.",
+  "description": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents. 100% local · Offline-ready · Read-only · Zero telemetry.",
+  "url": "https://sunmodza.github.io/picgrep/",
+  "status": "active",
+  "sourceUrl": "https://github.com/sunmodza/picgrep",
+  "lastChecked": "2027-01-01",
+  "category": "developer-platforms",
+  "roles": [
+    "developer",
+    "data-scientist",
+    "photographer"
+  ],
+  "pricingModel": "open_source",
+  "pricingDetails": "Free and open source (MIT license). 100% local and offline-ready.",
+  "platforms": [
+    "cli"
+  ],
+  "tags": [
+    "image-search",
+    "ocr",
+    "clip",
+    "mcp",
+    "open-source",
+    "rust"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#0EA5E9"
+}

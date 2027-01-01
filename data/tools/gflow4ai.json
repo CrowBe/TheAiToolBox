@@ -1,0 +1,32 @@
+{
+  "slug": "gflow4ai",
+  "name": "GFlow4AI",
+  "tagline": "A creative studio for your AI agents.",
+  "description": "GFlow4AI is a free, open-source Windows app that turns your own Google Flow accounts into a creative studio — a prompt box, a durable queue and a local library — and lets Claude, ChatGPT, Cursor or any MCP or REST agent make images and videos with it.",
+  "url": "https://gflow4ai.andrewbabo.com",
+  "status": "active",
+  "sourceUrl": "https://github.com/andrew-babo/gflow4ai",
+  "lastChecked": "2027-01-01",
+  "category": "video-generation",
+  "roles": [
+    "video-creator",
+    "designer",
+    "developer"
+  ],
+  "pricingModel": "open_source",
+  "pricingDetails": "Free and open source (MIT license). Runs on your own Google Flow accounts; it \"grants no Flow access or credits.\"",
+  "platforms": [
+    "desktop",
+    "api"
+  ],
+  "tags": [
+    "ai-agents",
+    "mcp",
+    "open-source",
+    "google-flow",
+    "image-generation",
+    "windows"
+  ],
+  "launchedYear": 2026,
+  "accentColor": "#0C8054"
+}
